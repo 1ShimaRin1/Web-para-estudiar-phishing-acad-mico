@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Paso 2</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script>
+        // Capturar ubicación si el usuario acepta
+        function sendLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(pos) {
+                    document.getElementById('lat').value = pos.coords.latitude;
+                    document.getElementById('lon').value = pos.coords.longitude;
+                });
+            }
+        }
+        window.onload = sendLocation;
+    </script>
+</head>
+<body>
+    <form method="POST">
+        <label>Contraseña (simulada):</label>
+        <input type="password" name="password" required>
+        <input type="hidden" name="lat" id="lat">
+        <input type="hidden" name="lon" id="lon">
+        <button type="submit">Iniciar sesión</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h2>Registros de login (Simulación)</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Email</th><th>Contraseña</th><th>IP</th><th>User Agent</th>
+            <th>Cookie</th><th>Lat</th><th>Lon</th><th>Timestamp</th>
+        </tr>
+        {% for r in registros %}
+        <tr>
+            <td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[4] }}</td>
+            <td>{{ r[3] }}</td><td>{{ r[6] }}</td><td>{{ r[7] }}</td><td>{{ r[8] }}</td><td>{{ r[5] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
